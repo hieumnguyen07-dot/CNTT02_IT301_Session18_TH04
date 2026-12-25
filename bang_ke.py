@@ -1,12 +1,10 @@
 """Bảng kê bưu phẩm trong ngày của Viettel Post: trộn danh sách đã xếp của nhiều bưu cục thành một bảng kê."""
 
-
 def make_offices():
     """Có sẵn. Dữ liệu mẫu: list các cặp (tên bưu cục, list (giờ nhận, mã bưu phẩm) đã xếp theo giờ)."""
     return [("Cầu Giấy", [("07:10", "VP1001"), ("08:40", "VP1004"), ("10:05", "VP1007")]),
             ("Hà Đông", [("07:10", "VP1002"), ("09:00", "VP1005")]),
             ("Long Biên", [("06:55", "VP1003"), ("08:40", "VP1006"), ("11:30", "VP1008")])]
-
 
 def check_time(text):
     """Có sẵn. Giờ dạng HH:MM từ 06:00 đến 21:00; sai thì ValueError."""
@@ -15,7 +13,6 @@ def check_time(text):
             or not "06:00" <= t <= "21:00":
         raise ValueError("Giờ phải có dạng HH:MM từ 06:00 đến 21:00")
     return t
-
 
 def add_parcel(offices, office_text, code, time_text):
     """Thêm bưu phẩm vào cuối bưu cục thứ office_text (đếm từ 1); trả (mã, tên bưu cục).
@@ -48,7 +45,6 @@ def add_parcel(offices, office_text, code, time_text):
 
     office_parcels.append((parcel_time, norm_code))
     return (norm_code, office_name)
-
 
 def merge_two(left, right):
     """Trộn hai list đã xếp theo giờ thành list MỚI; cùng giờ lấy left trước; trả (list, số phép so sánh)."""
@@ -90,7 +86,6 @@ def merge_all(offices):
         total_comparisons += cmp_count
 
     return (acc, total_comparisons)
-
 
 def in_window(offices, start_text, end_text):
     """Các bưu phẩm của bảng kê chung có giờ nhận từ start đến end (tính cả hai đầu)."""
