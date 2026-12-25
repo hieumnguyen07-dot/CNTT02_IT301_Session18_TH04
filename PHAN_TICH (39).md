@@ -43,7 +43,6 @@
 * Trộn thêm bưu cục 3 (Long Biên, 3 mục): acc = 8 mục (VP1003, VP1001, VP1002, VP1004, VP1006, VP1005, VP1007, VP1008), cmp = 7, cộng dồn **11** phép so sánh.
 
 ## 4. Quy định cùng giờ
-
 * Trong merge_two(left, right), điều kiện left\[i\]\[0\] <= right\[j\]\[0\] ưu tiên phần tử từ left khi bằng giờ (tính ổn định / stability).
 * Trong merge_all, bộ tích lũy acc luôn đóng vai trò left và bưu cục sau là right, nên mọi bưu phẩm có cùng giờ luôn giữ đúng thứ tự bưu cục xuất hiện ban đầu (Cầu Giấy -> Hà Đông -> Long Biên).
 
